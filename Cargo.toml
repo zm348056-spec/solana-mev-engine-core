@@ -1,0 +1,22 @@
+[package]
+name = "solana-mev-engine-core"
+version = "0.1.0"
+edition = "2021"
+description = "Async Solana RPC MEV scanning architecture in Rust"
+license = "MIT"
+
+[dependencies]
+solana-client = "1.18"
+solana-sdk = "1.18"
+solana-rpc-client-api = "1.18"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+dashmap = "6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures-util = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
